@@ -35,3 +35,110 @@ html.hide-targets [data-testid="documentsCard"] {
   border-radius: 6px;
   cursor: pointer;
   font: 14px sans-serif; */
+
+
+
+
+/* Target with high specificity and force the transition rules */
+._item_1gu05_1 { 
+  transition: transform 0.1s ease !important; 
+} 
+
+/* You MUST also use !important here so the website's original styles don't block the hover values */
+._item_1gu05_1:hover { 
+  transform: translateY(-4px) !important; 
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.08) !important; 
+  /* outline: 2px solid; */
+  /* box-shadow: 0 0 0 4px;  */
+}
+
+._status_1rpl5_7 {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 6.5rem;
+    max-width: 9rem;
+    padding: .125rem .375rem;
+    border: .125rem solid;
+    text-align: center;
+    gap: .125rem;
+    cursor: pointer;
+    border-radius: .25rem;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+    will-change: transform;
+}
+
+._status_1rpl5_7:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.15);
+}
+
+/* ._container_jinvc_1 {
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 23rem;
+    min-width: 23rem;
+    height: 7.5rem;
+    padding: 1.5rem 1.5rem .625rem;
+    background-image: url(/student/assets/background-BzRbF8lA.jpg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    border-radius: .5rem;
+    gap: 4.5rem;
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+._container_jinvc_1:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.15), 0 4px 10px -4px rgba(0, 0, 0, 0.08);
+}
+
+._levelProgressBar_eauu0_135 {
+    cursor: pointer;
+    padding: .75rem;
+    margin-top: .5rem;
+    border-radius: .5rem;
+    box-shadow: var(--horoShadow);
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+._levelProgressBar_eauu0_135:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.15), 0 4px 10px -4px rgba(0, 0, 0, 0.08);
+}
+
+._grade_eauu0_95 {
+    display: flex;
+    align-items: center;
+    padding: .375rem .75rem;
+    margin-right: .5rem;
+    gap: .375rem;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+._grade_eauu0_95:hover {
+    transform: translateY(-2px);
+}
+
+._achievedWithDebts_eauu0_21 {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+._achievedWithDebts_eauu0_21:hover {
+    transform: translateY(-2px);
+} */

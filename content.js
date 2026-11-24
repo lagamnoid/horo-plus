@@ -42,6 +42,14 @@
         }).observe(document.body, {childList: true, subtree: true});
     }
 
+    // const target = document.querySelector("._item_1gu05_1");
+    // const computedColor = window.getComputedStyle(target).borderColor;
+    // const targetHover = document.querySelector("._item_1gu05_1");
+    // targetHover.style.outline = `2px solid ${computedColor}`;
+
+
+    // document.getElementById().classList.toggle('_newYearTheme_1542x_99');
+
     function main(link) {
         // sacrificeCards();
         document.documentElement.classList.toggle("hide-targets", true);
@@ -50,7 +58,7 @@
         document.addEventListener("keydown", (event) => {
             if (event.key == "h") {
               const home_btn = document.getElementsByClassName("_button_1a0il_1 _outline_1a0il_48 _s_1a0il_17")[0];
-              if (home_btn && home_btn.textContent != "Расписание") {
+              if (home_btn && home_btn.textContent != "Расписание" && home_btn.dataset.testid != "clockButton") {
                 home_btn.click();
               } 
             }
