@@ -10,3 +10,4 @@ Current Features:
 - Go to home screen (h)
 - Go back one menu (q) !! Currently unstable
 - Toggle bloat elements on home screen (=)
+- Toggle 'reworking' in tasks panel (a), toggle 'time to start' (d)
