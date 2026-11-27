@@ -3,7 +3,6 @@ Works only in Chrome for now.
 
 Current Features:
 - Remove unnecessary buttons, widgets and other bloatware
-- Remove all markdown from input (Ctrl+Shift+X)
 - Automatically select 'time to start' filter when going to tasks tab
 - Expand input box (Ctrl+.)
 - Go to top in topic (g)
