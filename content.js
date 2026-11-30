@@ -244,19 +244,80 @@ main(location.pathname);
 
 function removeVSOSHPreparationTasksFumbleTown() {
     new MutationObserver((mutations, obs) => {
-        const shenanigans = document.getElementsByClassName("_discipline_ex5fq_54");
-        if (shenanigans.length == 0) {
+        // const shenanigans = Array.from(document.getElementsByClassName("_discipline_ex5fq_54"));
+        // if (shenanigans.length == 0) {
+        //     return;
+        // }
+        // for (let cat of document.getElementsByClassName("_discipline_ex5fq_54")) {
+        //     if (cat.children[0].textContent == "КПВ: Подготовка к ВСоШ по английскому языку") {
+        //         const decreaseBy = cat.children[1].childElementCount;
+        //         let original = document.querySelector('._status_1rpl5_7._appointed_1rpl5_22').children[1].textContent;
+        //         document.querySelector('._status_1rpl5_7._appointed_1rpl5_22').children[1].textContent = `(${+original.slice(1,-1) - decreaseBy})`;
+
+        //         if (typeof obs !== 'undefined') {
+        //             obs.disconnect();
+        //         }
+
+        //         if (cat.parentNode) {
+        //             try {
+        //                 cat.parentNode.removeChild(cat);
+        //             }
+        //             catch (e) {
+
+        //             }
+        //         }
+        //         cat.remove();
+        //         break;
+        //         obs.disconnect();
+        //     }
+        // }
+        const el = document.getElementsByClassName("_discipline_ex5fq_54");
+        if (el.length == 0) {
             return;
         }
-        for (let cat of document.getElementsByClassName("_discipline_ex5fq_54")) {
-            if (cat.children[0].textContent == "КПВ: Подготовка к ВСоШ по английскому языку") {
-                const decreaseBy = cat.children[1].childElementCount;
-                let original = document.querySelector('._status_1rpl5_7._appointed_1rpl5_22').children[1].textContent;
-                document.querySelector('._status_1rpl5_7._appointed_1rpl5_22').children[1].textContent = `(${+original.slice(1,-1) - decreaseBy})`;
-                cat.remove();
-                obs.disconnect();
+        const categories = Array.from(el);
+
+        for (let cat of categories) { 
+            if (!document.contains(cat)) {
+                continue; 
             }
+
+            if (cat.children[0] && cat.children[0].textContent === "КПВ: Подготовка к ВСоШ по английскому языку") { 
+                const decreaseBy = cat.children[1] ? cat.children[1].childElementCount : 0; 
+                
+                const statusEl = document.querySelector('._status_1rpl5_7._appointed_1rpl5_22');
+                if (statusEl && statusEl.children[1]) {
+                    let original = statusEl.children[1].textContent; 
+                    statusEl.children[1].textContent = `(${+original.slice(1, -1) - decreaseBy})`; 
+                }
+                if (typeof obs !== 'undefined') {
+                    obs.disconnect();
+                }
+
+                try {
+                    if (cat && cat.parentNode) {
+                        if (!cat.parentNode.contains(cat)) {
+                            console.log("FUMBLE + EXITTOWN");
+                            obs.disconnect();
+                            return;
+                        }
+                        if (!document.contains(cat)) {
+                            console.log("FAA TAA");
+                            obs.disconnect();
+                            return;
+                        }
+                        cat.style.display = "none";
+                        obs.disconnect();
+                        return;
+                    }
+                } catch (e) {
+                    
+                }
+                obs.disconnect();
+                break; 
+            } 
         }
+
     }).observe(document.body, {childList: true, subtree: true});
 }
 
@@ -459,7 +520,12 @@ function RemoveMarkdown() {
             body.querySelectorAll(tag).forEach(node => {
                 const parent = node.parentNode;
                 while (node.firstChild) parent.insertBefore(node.firstChild, node);
-                parent.removeChild(node);
+                try {
+                    parent.removeChild(node);
+                }
+                catch (error) {
+                    
+                }
             });
         }
         body.querySelectorAll('[style]').forEach(node => {
