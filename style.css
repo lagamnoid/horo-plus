@@ -82,13 +82,13 @@ html.hide-targets [data-testid="documentsCard"] {
 }
 
 ._card_sf4s5_1 {
-  /* transition: transform 0.1s ease !important;  */
-  transition: transform 0.1s ease, filter 0.1s ease !important;
+  transition: transform 0.1s ease !important; 
+  /* transition: transform 0.1s ease, filter 0.1s ease !important; */
 }
 
 ._card_sf4s5_1:hover {
   transform: translateY(-4px) !important;
-  filter: brightness(0.97) !important;
+  /* filter: brightness(0.97) !important; */
 }
 
 ._container_15jzs_9 {

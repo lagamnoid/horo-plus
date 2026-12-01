@@ -5,6 +5,8 @@ const modKey = isMac ? 'Cmd' : 'Ctrl';
 const hotkeys = [
   { label: 'Remove all markdown from input', keys: [modKey, 'Shift', 'X'] },
   { label: 'Expand input box', keys: [modKey, '.'] },
+  { label: 'Copy task text', keys: [modKey, "'"] },
+  { label: 'Replace weird characters in input', keys: [modKey, 'M'] },
   { label: 'Go to top in topic', keys: ['g'] },
   { label: 'Open chat', keys: ['c'] },
   { label: 'Open notifications', keys: ['n'] },
@@ -15,13 +17,14 @@ const hotkeys = [
   { label: 'Go back', keys: ['q'] },
   { label: 'Select "time to start"', keys: ['d'] },
   { label: 'Select "reworking"', keys: ['a'] },
+  { label: 'Jump to subject by name', keys: [':'] },
 ];
 
 const container = document.getElementById('hotkeyList');
 
 hotkeys.forEach((hotkey, index) => {
   // Add separator before single-key shortcuts (from "Go to top" onward)
-  if (index === 2) {
+  if (index === 4) {
     const sep = document.createElement('div');
     sep.className = 'separator';
     container.appendChild(sep);
